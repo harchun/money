@@ -24,7 +24,7 @@
 <header class="top"><div class="brand"><div class="mark">₿</div><div><div class="eyebrow">MY LITTLE SAVINGS</div><h1>COIN JOY 存錢筒</h1></div></div><div class="local">● 僅此裝置保存</div></header>
 <main class="layout">
 <section class="stage">
-<div class="stage-head"><div><small>3D COIN BANK</small><strong>點選右側面額，投入一枚硬幣</strong></div><div class="hint">可拖曳旋轉視角</div></div>
+<div class="stage-head"><div><small>COIN JOY ONE · SMART SAVINGS</small><strong>精密透明儲蓄艙 · 每次投入都看得見</strong></div><div class="hint">拖曳查看產品</div></div>
 <canvas id="scene"></canvas>
 <div class="stage-foot"><span class="chip">NT$1</span><span class="chip">NT$5</span><span class="chip">NT$10</span><span class="chip">NT$50</span><span class="chip">即時 3D 反饋</span></div>
 </section>
@@ -65,39 +65,44 @@ function renderPanel(){
  $('history').innerHTML=recent.length?recent.map(x=>'<div class="entry"><div class="entry-left"><div class="mini">'+x.value+'</div><div>'+x.qty+' 枚 · NT$ '+fmt(x.value*x.qty)+'<small>'+new Date(x.date).toLocaleString('zh-TW')+'</small></div></div><b>+ '+fmt(x.value*x.qty)+'</b></div>').join(''):'<div class="empty">還沒有投入紀錄，先放入第一枚硬幣。</div>';
 }
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b252e);
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(5.1,3.0,7.7);camera.lookAt(0,1.25,0);
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(4.6,2.65,7.4);camera.lookAt(0,1.45,0);
 const renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 scene.add(new THREE.HemisphereLight(0xdcecff,0x463321,2.0));
 const key=new THREE.DirectionalLight(0xffe0ad,3.2);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
 const rim=new THREE.PointLight(0xd7a94f,28,10);rim.position.set(-4,3,1);scene.add(rim); const joyLight=new THREE.PointLight(0xe8bd68,0,5);joyLight.position.set(0,1.35,1.05);pig.add(joyLight);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:0x202c35,roughness:.88}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x121a21,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
+
+// COIN JOY ONE — sculptural transparent savings vessel
 const pig=new THREE.Group();scene.add(pig);
-const glass=new THREE.MeshPhysicalMaterial({color:0x687b80,metalness:.16,roughness:.16,transmission:.58,thickness:.65,ior:1.46,transparent:true,opacity:.56,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.4});
-const ceramic=new THREE.MeshStandardMaterial({color:0x9a8060,roughness:.23,metalness:.16});
-function ellipsoid(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-const body=ellipsoid(pig,glass,[0,1.42,0],[1.55,1.08,.95]);
-ellipsoid(pig,ceramic,[1.43,1.34,0],[.38,.31,.42]);
-ellipsoid(pig,ceramic,[1.70,1.39,0],[.13,.12,.28]);
-for(const z of [-.19,.19]){const nostril=ellipsoid(pig,new THREE.MeshStandardMaterial({color:0x70494b,roughness:.7}),[1.81,1.43,z],[.035,.045,.045]);}
-for(const x of [-.87,.87]){const ear=ellipsoid(pig,ceramic,[x,2.25,0],[.27,.42,.14]);ear.rotation.z=x<0?-.36:.36;ellipsoid(pig,new THREE.MeshStandardMaterial({color:0xa85f68,roughness:.55}),[x,2.26,.105],[.13,.24,.025]);}
-for(const x of [-.86,.86])for(const z of [-.55,.55])ellipsoid(pig,ceramic,[x,.52,z],[.24,.46,.23]);
-const eyeMat=new THREE.MeshStandardMaterial({color:0x30272a,roughness:.18});
-ellipsoid(pig,eyeMat,[.95,1.75,.77],[.07,.08,.035]);ellipsoid(pig,eyeMat,[.95,1.75,-.77],[.07,.08,.035]);
-const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.48,1.55,0),new THREE.Vector3(-1.85,1.78,0),new THREE.Vector3(-2.02,1.53,0),new THREE.Vector3(-1.84,1.38,0),new THREE.Vector3(-1.72,1.5,0)]);
-const tail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,40,.055,10,false),ceramic);pig.add(tail);
-const slot=new THREE.Mesh(new THREE.BoxGeometry(.62,.035,.13),new THREE.MeshStandardMaterial({color:0x292326,roughness:.4,metalness:.45}));slot.position.set(-.05,2.47,0);slot.rotation.z=-.03;pig.add(slot);
-const bellyCoins=new THREE.Group();pig.add(bellyCoins);
-const coinMaterials=[
- new THREE.MeshStandardMaterial({color:0xb8a16d,metalness:.82,roughness:.27}),
- new THREE.MeshStandardMaterial({color:0xbfc5c9,metalness:.88,roughness:.22}),
- new THREE.MeshStandardMaterial({color:0xc9a15b,metalness:.84,roughness:.24}),
- new THREE.MeshStandardMaterial({color:0xc4c9cd,metalness:.9,roughness:.2})
-];
+const shellMat=new THREE.MeshPhysicalMaterial({color:0x9eb8b7,metalness:.12,roughness:.12,transmission:.82,thickness:.22,ior:1.46,transparent:true,opacity:.32,clearcoat:1,clearcoatRoughness:.04});
+const brass=new THREE.MeshStandardMaterial({color:0xc6a36a,metalness:.82,roughness:.2});
+const darkMetal=new THREE.MeshStandardMaterial({color:0x202a30,metalness:.72,roughness:.24});
+const inner=new THREE.MeshStandardMaterial({color:0x26343a,metalness:.25,roughness:.34});
+function part(geo,mat,pos,scale){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;pig.add(m);return m}
+const radius=1.12,height=2.45;
+part(new THREE.CylinderGeometry(1.22,1.22,.2,96),brass,[0,.18,0]);
+part(new THREE.CylinderGeometry(1.15,1.15,.1,96),darkMetal,[0,.32,0]);
+part(new THREE.CylinderGeometry(1.18,1.18,.13,96),brass,[0,2.73,0]);
+part(new THREE.CylinderGeometry(1.12,1.12,.08,96),darkMetal,[0,2.82,0]);
+const chamber=part(new THREE.CylinderGeometry(radius,radius,height,96,1,true),shellMat,[0,1.52,0]);
+part(new THREE.CylinderGeometry(1.08,1.08,.045,96),inner,[0,.43,0]);
+part(new THREE.CylinderGeometry(1.1,1.1,.045,96),shellMat,[0,2.79,0]);
+for(const y of [.43,2.64]){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.125,.025,12,96),brass);ring.rotation.x=Math.PI/2;ring.position.y=y;pig.add(ring)}
+part(new THREE.BoxGeometry(.58,.025,.11),darkMetal,[0,2.87,0]);
+part(new THREE.BoxGeometry(.46,.008,.025),new THREE.MeshStandardMaterial({color:0x090d10,metalness:.1,roughness:.8}),[0,2.887,0]);
+part(new THREE.BoxGeometry(.92,.46,.075),brass,[0,.72,1.105]);
+part(new THREE.BoxGeometry(.84,.38,.035),darkMetal,[0,.72,1.15]);
+const screenCanvas=document.createElement('canvas');screenCanvas.width=512;screenCanvas.height=220;
+const sx=screenCanvas.getContext('2d');sx.fillStyle='#101b20';sx.fillRect(0,0,512,220);sx.fillStyle='#d9bd82';sx.font='24px Arial';sx.fillText('COIN JOY',28,48);sx.fillStyle='#f4e5c4';sx.font='bold 64px Arial';sx.fillText('READY',28,132);sx.fillStyle='#8da5a2';sx.font='20px Arial';sx.fillText('YOUR SAVINGS START HERE',28,178);
+const screenTex=new THREE.CanvasTexture(screenCanvas);
+part(new THREE.PlaneGeometry(.78,.32),new THREE.MeshBasicMaterial({map:screenTex}),[0,.72,1.174]);
+const joyLight=new THREE.PointLight(0xe8bd68,0,5);joyLight.position.set(0,1.15,1.0);pig.add(joyLight);
+const coinMaterials=[new THREE.MeshStandardMaterial({color:0xb8a16d,metalness:.82,roughness:.27}),new THREE.MeshStandardMaterial({color:0xbfc5c9,metalness:.88,roughness:.22}),new THREE.MeshStandardMaterial({color:0xc9a15b,metalness:.84,roughness:.24}),new THREE.MeshStandardMaterial({color:0xc4c9cd,metalness:.9,roughness:.2})];
 const coinGeometry=new THREE.CylinderGeometry(.24,.24,.045,48,1);
 function makeCoin(value){const i=[1,5,10,50].indexOf(value),g=new THREE.Group();const disc=new THREE.Mesh(coinGeometry,coinMaterials[i]);disc.rotation.x=Math.PI/2;disc.castShadow=true;g.add(disc);const edge=new THREE.Mesh(new THREE.TorusGeometry(.222,.012,8,48),coinMaterials[i]);edge.rotation.x=Math.PI/2;g.add(edge);return g}
 const settled=[];
-function positionCoin(mesh,index){const layer=Math.floor(index/9),slotIndex=index%9,angle=slotIndex*2.399,rad=.12+(.38*(slotIndex%3)/2);return new THREE.Vector3(Math.cos(angle)*rad,-.42+layer*.105,Math.sin(angle)*rad)}
+function positionCoin(mesh,index){const layer=Math.floor(index/10),slotIndex=index%10,angle=slotIndex*2.399,rad=.18+(.48*(slotIndex%4)/3);return new THREE.Vector3(Math.cos(angle)*rad,-1.02+layer*.09,Math.sin(angle)*rad)}
 function addSettledCoin(value,index){const c=makeCoin(value);const p=positionCoin(c,index);c.position.set(p.x,p.y,p.z);c.rotation.set(Math.random()*.35,Math.random()*Math.PI,Math.random()*.35);bellyCoins.add(c);settled.push(c);return c}
 const initialCount=Math.min(data.entries.reduce((s,x)=>s+x.qty,0),75);for(let i=0;i<initialCount;i++){const all=data.entries.flatMap(x=>Array(Math.min(x.qty,75)).fill(x.value));addSettledCoin(all[i]||10,i)}
 let active=[],coinCount=data.entries.reduce((s,x)=>s+x.qty,0),lastTime=0;
