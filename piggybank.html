@@ -1,232 +1,42 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10151b">
-<title>COIN JOY｜每一枚，都值得開心</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10171b"><title>COIN JOY ONE｜智慧存錢筒</title>
 <style>
-:root{color-scheme:dark;--bg:#10151b;--panel:#1a222b;--line:#2b3742;--muted:#8d9aa6;--gold:#e8bd68;--mint:#7dd9b4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#273440 0,#151d25 44%,#0d1217 100%);color:#f4f6f7;font-family:Inter,"Noto Sans TC",system-ui,sans-serif;min-height:100vh}
-.wrap{max-width:1180px;margin:auto;padding:24px 22px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f3d58e,#b9853d);display:grid;place-items:center;color:#241b0c;font-size:22px;box-shadow:0 7px 25px #d8a74c33}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.brand h1{font-size:21px;margin:2px 0 0;font-weight:650}.local{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:30px}
-.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.85fr);gap:18px}.stage,.panel{background:linear-gradient(145deg,#202a34,#171f27);border:1px solid #34414c;border-radius:22px;box-shadow:0 18px 55px #0005}.stage{overflow:hidden;position:relative;min-height:560px}.stage-head{position:absolute;z-index:2;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.stage-head small{color:#aab5be;letter-spacing:1.5px}.stage-head strong{display:block;font-size:13px;margin-top:5px;color:#f1d59b}.hint{font-size:11px;color:#a9b4bd;background:#0d141b99;border:1px solid #ffffff17;padding:8px 11px;border-radius:30px}
-#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.stage-foot{position:absolute;bottom:16px;left:18px;right:18px;display:flex;justify-content:center;gap:8px;pointer-events:none}.chip{font-size:11px;color:#aab5be;background:#0d141bcc;border:1px solid #ffffff16;padding:7px 10px;border-radius:30px}
-.panel{padding:20px}.balance-label{font-size:12px;color:var(--muted);letter-spacing:1px}.balance{font-size:clamp(34px,5vw,48px);font-weight:750;letter-spacing:-1.5px;margin:7px 0 2px;color:#f5d99d}.balance span{font-size:17px;color:#c6a96d;margin-right:5px}.sub{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:19px 0}.stat{background:#111920;border:1px solid #2a3540;border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.stat b{font-size:18px}.divider{height:1px;background:var(--line);margin:17px 0}.section-title{font-size:13px;font-weight:650;margin:0 0 12px}.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.coin-btn{background:linear-gradient(155deg,#27333d,#1a242d);border:1px solid #45515b;border-radius:14px;color:#fff;padding:11px 4px 10px;cursor:pointer;transition:.16s;min-width:0}.coin-btn:active{transform:translateY(2px);filter:brightness(1.3)}.coin-face{width:39px;height:39px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#51412a;background:radial-gradient(circle at 33% 28%,#fff2c8,#d7b56e 48%,#98743b 80%,#f3d68e);border:2px solid #f0d99b;box-shadow:inset 0 0 0 2px #9a783d,0 3px 8px #0008}.coin-btn:nth-child(2) .coin-face{background:radial-gradient(circle at 30% 25%,#fff,#d8dce0 48%,#7e8a94 85%);color:#47515a;border-color:#e7edf0;box-shadow:inset 0 0 0 2px #87939b,0 3px 8px #0008}.coin-btn:nth-child(3) .coin-face{background:radial-gradient(circle at 30% 25%,#fff0bd,#d2a85b 48%,#8c632c 85%);color:#4c3719}.coin-btn:nth-child(4) .coin-face{background:radial-gradient(circle at 30% 25%,#fff,#d6dce0 48%,#78838d 85%);color:#45505a;border-color:#edf1f2;box-shadow:inset 0 0 0 2px #8a959e,0 3px 8px #0008}.coin-btn b{display:block;font-size:13px}.coin-btn small{font-size:10px;color:#9eabb5}.custom-row{display:flex;gap:8px;margin-top:10px}.custom-row input{width:100%;min-width:0;background:#10171e;border:1px solid #394651;color:#fff;border-radius:10px;padding:10px;font:inherit;font-size:13px}.primary{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(135deg,#efd18b,#c5964b);color:#21190d;font-weight:750;white-space:nowrap;cursor:pointer}.progress-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:9px}.bar{height:8px;background:#0d141a;border-radius:20px;overflow:hidden;border:1px solid #34404a}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a97c3b,#f2d28b);border-radius:20px;transition:width .5s}.target-row{display:flex;gap:8px;margin-top:9px}.target-row input{width:100%;min-width:0;background:#10171e;border:1px solid #394651;color:#fff;border-radius:9px;padding:8px 10px;font:inherit;font-size:12px}.target-row button{background:#303c46;color:#dce3e8;border:1px solid #45525e;border-radius:9px;padding:8px 12px;font-size:12px}
-.history{margin-top:18px}.history-head{display:flex;justify-content:space-between;align-items:center}.history-head button{border:0;background:transparent;color:#aeb9c2;font-size:11px;cursor:pointer}.history-list{max-height:180px;overflow:auto}.entry{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid #2a3540;font-size:12px}.entry-left{display:flex;align-items:center;gap:9px}.mini{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#303c43;color:#e8c982;font-size:10px;border:1px solid #67717a}.entry small{display:block;color:var(--muted);margin-top:3px}.entry b{color:var(--mint)}.empty{color:#81909b;text-align:center;padding:20px 0;font-size:12px}
-.joy-card{margin:0 0 16px;padding:15px 16px;border-radius:15px;background:linear-gradient(120deg,#332c20,#202a30);border:1px solid #8b7044;box-shadow:inset 0 0 24px #e7bd6810}.joy-top,.joy-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.joy-top span{font-size:9px;letter-spacing:1.8px;color:#c6a96d}.joy-top b{font-size:11px;color:#f4d99c;background:#66512d66;border:1px solid #8b704466;padding:5px 9px;border-radius:20px}.joy-message{font-size:14px;font-weight:650;margin:12px 0;color:#f4eee1}.joy-bottom{font-size:10px;color:#aeb9c2}.joy-bottom span:last-child{color:#e8c982}.balance.bump{animation:bump .42s ease}.joy-card.pop{animation:cardpop .55s ease}@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.09);text-shadow:0 0 22px #f5d99d}100%{transform:scale(1)}}@keyframes cardpop{0%{box-shadow:inset 0 0 24px #e7bd6810}45%{box-shadow:0 0 35px #e8bd6870,inset 0 0 30px #e8bd6825}100%{box-shadow:inset 0 0 24px #e7bd6810}}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;background:#f0d18b;color:#20180d;padding:11px 17px;border-radius:30px;font-weight:700;font-size:13px;box-shadow:0 8px 30px #0007;transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-.footer{text-align:center;color:#697783;font-size:10px;margin-top:18px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{min-height:450px}.panel{padding:18px}.wrap{padding:17px 13px 30px}}
-@media(max-width:430px){.stage{min-height:390px}.coins{gap:6px}.coin-btn{padding:9px 2px}.coin-face{width:34px;height:34px}.brand h1{font-size:18px}.local{font-size:10px}.stage-head{top:15px;left:15px;right:15px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top"><div class="brand"><div class="mark">₿</div><div><div class="eyebrow">MY LITTLE SAVINGS</div><h1>COIN JOY 存錢筒</h1></div></div><div class="local">● 僅此裝置保存</div></header>
-<main class="layout">
-<section class="stage">
-<div class="stage-head"><div><small>COIN JOY ONE · SMART SAVINGS</small><strong>精密透明儲蓄艙 · 每次投入都看得見</strong></div><div class="hint">拖曳查看產品</div></div>
-<canvas id="scene"></canvas>
-<div class="stage-foot"><span class="chip">NT$1</span><span class="chip">NT$5</span><span class="chip">NT$10</span><span class="chip">NT$50</span><span class="chip">即時 3D 反饋</span></div>
-</section>
-<aside class="panel">
-<div class="balance-label">累計存款 TOTAL SAVINGS</div><div class="balance"><span>NT$</span><span id="total">0</span></div><div class="sub">聽見硬幣落下，看見存款長大。每一枚都算數。</div>
-<div class="stats"><div class="stat"><small>累計硬幣枚數</small><b id="count">0 枚</b></div><div class="stat"><small>今日投入</small><b id="today">NT$ 0</b></div></div><div class="joy-card"><div class="joy-top"><span>YOUR SAVING JOURNEY</span><b id="rank">儲蓄新手</b></div><div class="joy-message" id="joyMessage">第一枚硬幣，開啟你的累積旅程。</div><div class="joy-bottom"><span id="milestone">下一個里程碑：NT$100</span><span id="remaining">還差 NT$100</span></div></div>
-<div class="section-title">選擇台灣硬幣投入</div>
-<div class="coins">
-<button class="coin-btn" data-value="1"><div class="coin-face">1</div><b>1 元</b><small>投入一枚</small></button>
-<button class="coin-btn" data-value="5"><div class="coin-face">5</div><b>5 元</b><small>投入一枚</small></button>
-<button class="coin-btn" data-value="10"><div class="coin-face">10</div><b>10 元</b><small>投入一枚</small></button>
-<button class="coin-btn" data-value="50"><div class="coin-face">50</div><b>50 元</b><small>投入一枚</small></button>
-</div>
-<div class="custom-row"><input id="quantity" type="number" min="1" max="999" value="1" aria-label="投入枚數" placeholder="枚數"><button class="primary" id="batch">連續投入</button></div>
-<div class="divider"></div>
-<div class="progress-head"><span>存款目標</span><b id="progressText">0%</b></div><div class="bar"><i id="progress"></i></div>
-<div class="target-row"><input id="goal" type="number" min="1" placeholder="設定目標金額，例如 10000"><button id="setGoal">設定</button></div>
-<div class="divider"></div>
-<div class="history"><div class="history-head"><div class="section-title">最近投入紀錄</div><button id="export">匯出 CSV</button></div><div class="history-list" id="history"></div></div>
-</aside>
-</main>
-<div class="footer">COIN JOY · 讓存錢變成每天期待的小儀式<br>此頁為互動式存錢體驗模擬，非實體硬體連線。紀錄僅保存在目前瀏覽器。</div>
-</div>
-<div class="toast" id="toast">已投入 NT$ 10</div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW');
-const KEY='taiwanCoinBank_v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"entries":[],"goal":10000}');
-function save(){localStorage.setItem(KEY,JSON.stringify(data));renderPanel()}
-function renderPanel(){
- const total=data.entries.reduce((s,x)=>s+x.value*x.qty,0),count=data.entries.reduce((s,x)=>s+x.qty,0);
- const day=new Date().toLocaleDateString('sv-SE'),today=data.entries.filter(x=>x.date.slice(0,10)===day).reduce((s,x)=>s+x.value*x.qty,0);
- $('total').textContent=fmt(total);$('count').textContent=fmt(count)+' 枚';$('today').textContent='NT$ '+fmt(today); const levels=[[0,'儲蓄新手',100],[100,'小小富翁',500],[500,'金幣收藏家',1000],[1000,'存錢達人',5000],[5000,'儲蓄高手',10000],[10000,'儲蓄大師',25000],[25000,'財富收藏家',50000],[50000,'存錢傳奇',100000]];let level=levels[0];for(const x of levels){if(total>=x[0])level=x;}const next=levels.find(x=>x[0]>total);$('rank').textContent=level[1];$('joyMessage').textContent=total===0?'第一枚硬幣，開啟你的累積旅程。':`你已經存下 NT$ ${fmt(total)}，每一枚都在靠近目標。`;$('milestone').textContent=next?'下一個里程碑：NT
- const pct=data.goal>0?Math.min(100,total/data.goal*100):0;$('progress').style.width=pct+'%';$('progressText').textContent=pct.toFixed(1)+'%';
- $('goal').value=data.goal||'';
- const recent=[...data.entries].reverse().slice(0,12);
- $('history').innerHTML=recent.length?recent.map(x=>'<div class="entry"><div class="entry-left"><div class="mini">'+x.value+'</div><div>'+x.qty+' 枚 · NT$ '+fmt(x.value*x.qty)+'<small>'+new Date(x.date).toLocaleString('zh-TW')+'</small></div></div><b>+ '+fmt(x.value*x.qty)+'</b></div>').join(''):'<div class="empty">還沒有投入紀錄，先放入第一枚硬幣。</div>';
+:root{--bg:#0d1418;--panel:#182329;--line:#304149;--gold:#d9b77a;--cream:#f4ead7;--muted:#91a1a6;--mint:#9ed7c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 5%,#2b3b3d 0,#121c21 45%,#0b1115 100%);color:var(--cream);font-family:Inter,"Noto Sans TC",system-ui,sans-serif;min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:25px 20px 38px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #b89963;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:21px;background:linear-gradient(145deg,#344348,#141d21);box-shadow:0 8px 24px #0005}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold)}h1{font-size:20px;margin:3px 0 0;letter-spacing:.3px}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:8px 12px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:18px}.showcase,.panel{border:1px solid #34434a;border-radius:23px;background:linear-gradient(145deg,#202e33,#141e23);box-shadow:0 20px 65px #0006}.showcase{position:relative;min-height:610px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 44%,#405353 0,#233337 37%,#182329 75%)}.showcase:before{content:"";position:absolute;width:410px;height:410px;border-radius:50%;background:#d5b67a0b;filter:blur(25px)}.scene-title{position:absolute;top:21px;left:23px;z-index:5}.scene-title small{font-size:10px;letter-spacing:2px;color:#b7c3bf}.scene-title strong{display:block;font-size:13px;margin-top:5px;color:#e4c78f;font-weight:550}.product{position:relative;width:260px;height:440px;z-index:2;filter:drop-shadow(0 30px 30px #0008);transform:translateY(13px);animation:float 5s ease-in-out infinite}.glass{position:absolute;left:26px;top:62px;width:208px;height:300px;border-radius:92px 92px 42px 42px;background:linear-gradient(90deg,#ffffff0b,#d5e9e522 14%,#ffffff05 35%,#e4f0ed18 63%,#ffffff08);border:2px solid #d4e5df70;box-shadow:inset 14px 0 22px #ffffff0d,inset -14px 0 20px #d9eee51a,0 0 28px #c1d8d01a;overflow:hidden;backdrop-filter:blur(1px)}.glass:before{content:"";position:absolute;left:17px;top:9px;width:18px;height:265px;border-radius:50%;background:linear-gradient(90deg,#ffffff3d,#ffffff00);filter:blur(4px);z-index:3}.glass:after{content:"";position:absolute;right:13px;top:24px;width:5px;height:225px;border-radius:50%;background:#ffffff20;filter:blur(3px);z-index:3}.inner-floor{position:absolute;bottom:0;left:0;right:0;height:14px;background:linear-gradient(#d9b77a88,#4c5147);border-top:1px solid #f4d9a4}.coin-pile{position:absolute;bottom:9px;left:19px;right:19px;height:var(--pile,12px);display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap-reverse;gap:3px;overflow:hidden;transition:height .7s cubic-bezier(.2,.8,.2,1)}.mini-coin{width:25px;height:9px;border-radius:50%;background:linear-gradient(180deg,#fff0c2,#c59a54 48%,#76532c);border:1px solid #f5d99c;box-shadow:0 2px 3px #0007;transform:rotate(var(--r,0deg))}.mini-coin.silver{background:linear-gradient(180deg,#fff,#b7c1c5 55%,#66737a);border-color:#e4ecee}.neck{position:absolute;left:50%;top:42px;transform:translateX(-50%);width:116px;height:29px;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#e1c58d,#8d7044 48%,#263236 52%,#11191d);border:1px solid #e5c98f;box-shadow:0 8px 15px #0006}.slot{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:48px;height:4px;border-radius:5px;background:#101619;box-shadow:0 1px 2px #fff5}.top-cap{position:absolute;top:54px;left:36px;width:188px;height:22px;border-radius:50%;border:2px solid #e2c58b;background:linear-gradient(180deg,#b99a64,#3a3d35);box-shadow:0 4px 10px #0006}.base{position:absolute;bottom:48px;left:13px;width:234px;height:56px;border-radius:18px 18px 27px 27px;background:linear-gradient(110deg,#554c3a,#c1a16b 24%,#4b493e 52%,#d3b77f 78%,#383b35);border:1px solid #dfc48f;box-shadow:0 14px 22px #0008,inset 0 2px 3px #fff7}.base:after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:5px;border-radius:10px;background:#101719aa}.display{position:absolute;left:50%;bottom:115px;transform:translateX(-50%);width:132px;height:55px;border-radius:10px;background:linear-gradient(145deg,#111b20,#26363a);border:1px solid #c6a66c;box-shadow:0 5px 15px #0009,inset 0 0 12px #91c4b51c;text-align:center;padding:7px 5px;z-index:4}.display small{display:block;color:#bfa878;font-size:7px;letter-spacing:2px}.display b{display:block;color:#e8d7ae;font-size:17px;letter-spacing:.5px;margin-top:2px;text-shadow:0 0 10px #d9b77a55}.light-ring{position:absolute;left:31px;top:343px;width:198px;height:9px;border-radius:50%;background:#d9b77a;filter:blur(8px);opacity:.3}.coin-drop{position:absolute;z-index:8;top:25px;left:50%;width:25px;height:8px;border-radius:50%;background:linear-gradient(#fff1bd,#c99e58);border:1px solid #f4d69b;opacity:0}.coin-drop.play{animation:drop .75s cubic-bezier(.2,.8,.3,1) forwards}@keyframes drop{0%{opacity:0;transform:translate(-50%,-15px) rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,300px) rotate(560deg)}}@keyframes float{0%,100%{transform:translateY(13px)}50%{transform:translateY(3px)}}.show-foot{position:absolute;bottom:18px;display:flex;gap:8px;z-index:5}.tag{font-size:10px;color:#b6c4c0;border:1px solid #ffffff22;border-radius:20px;padding:7px 10px;background:#101a1e99}.panel{padding:21px}.label{font-size:11px;color:var(--muted);letter-spacing:1.4px}.balance{font-size:44px;font-weight:750;letter-spacing:-1.5px;color:#f0d69e;margin:8px 0 1px}.balance span{font-size:16px;color:#c6a66c;margin-right:5px}.sub{font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.stat{background:#10191e;border:1px solid #2c3a40;border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.stat b{font-size:17px}.joy{padding:14px;border:1px solid #76613d;border-radius:14px;background:linear-gradient(120deg,#342e22,#1d2b2e);margin-bottom:17px}.joy-head{display:flex;justify-content:space-between;color:#cbb27d;font-size:9px;letter-spacing:1.5px}.rank{font-size:10px;color:#f1d9a4;letter-spacing:0;background:#66512d77;padding:5px 9px;border-radius:20px}.joy-message{font-size:13px;font-weight:650;margin:12px 0 9px}.joy-bottom{display:flex;justify-content:space-between;gap:8px;color:#aab8b4;font-size:10px}.section{font-size:12px;font-weight:650;margin:15px 0 10px}.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.coin-btn{background:linear-gradient(145deg,#2a393d,#1b272c);border:1px solid #536168;border-radius:13px;color:#f5ead4;padding:10px 3px;cursor:pointer}.coin-btn:active{transform:translateY(2px)}.coin-face{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;font-size:11px;font-weight:800;color:#554225;background:radial-gradient(circle at 30% 25%,#fff1c7,#d3ae6d 52%,#80613a);border:2px solid #e9d39b;box-shadow:inset 0 0 0 2px #9a783d,0 3px 8px #0008}.coin-btn:nth-child(even) .coin-face{background:radial-gradient(circle at 30% 25%,#fff,#bdc7ca 52%,#69767d);color:#3d4a50;border-color:#e5ecee;box-shadow:inset 0 0 0 2px #849198,0 3px 8px #0008}.coin-btn b{display:block;font-size:12px}.coin-btn small{font-size:9px;color:#a7b4b3}.quantity{display:flex;gap:8px;margin-top:9px}.quantity input,.target input{min-width:0;width:100%;border:1px solid #3a4b51;border-radius:9px;background:#10191e;color:#fff;padding:10px;font:inherit;font-size:12px}.primary{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(135deg,#f0d69e,#b88c4e);color:#241b10;font-weight:750;cursor:pointer;white-space:nowrap}.divider{height:1px;background:#34434a;margin:16px 0}.progress-head{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:8px}.bar{height:7px;background:#0c1418;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a77e43,#f0d69e);transition:width .5s}.target{display:flex;gap:8px;margin-top:9px}.target button,.export{border:1px solid #43545a;background:#27363b;color:#e1d3b4;border-radius:9px;padding:8px 11px;font-size:11px;cursor:pointer}.history-head{display:flex;justify-content:space-between;align-items:center}.history-list{max-height:130px;overflow:auto}.entry{display:flex;justify-content:space-between;padding:9px 1px;border-bottom:1px solid #2b383e;font-size:11px}.entry small{display:block;color:#89999c;margin-top:3px}.entry b{color:var(--mint)}.empty{text-align:center;color:#829294;padding:16px;font-size:11px}.toast{position:fixed;z-index:10;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#f0d69e;color:#21190f;padding:11px 17px;border-radius:30px;font-size:12px;font-weight:750;transition:.25s;pointer-events:none;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}.footer{text-align:center;color:#718184;font-size:10px;margin-top:17px;line-height:1.7}.balance.bump{animation:bump .4s}@keyframes bump{35%{transform:scale(1.09);text-shadow:0 0 20px #f0d69e}}@media(max-width:820px){.layout{grid-template-columns:1fr}.showcase{min-height:535px}.wrap{padding:16px 12px 28px}}@media(max-width:430px){.showcase{min-height:490px}.product{transform:scale(.9) translateY(12px)}.balance{font-size:39px}.panel{padding:17px}.status{font-size:9px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">COIN JOY · OBJECT 01</div><h1>把存錢變成一種享受</h1></div></div><div class="status">● 單一智慧存錢筒</div></header>
+<main class="layout"><section class="showcase"><div class="scene-title"><small>DESIGNED TO MAKE SAVING FEEL GOOD</small><strong>COIN JOY ONE · 透明儲蓄膠囊</strong></div>
+<div class="product"><div class="top-cap"></div><div class="neck"></div><div class="slot"></div><div class="glass"><div class="coin-pile" id="coinPile"></div><div class="inner-floor"></div></div><div class="light-ring" id="lightRing"></div><div class="display"><small>COIN JOY · TOTAL</small><b id="miniTotal">NT$ 0</b></div><div class="base"></div><div class="coin-drop" id="coinDrop"></div></div>
+<div class="show-foot"><span class="tag">晶透儲蓄艙</span><span class="tag">香檳金底座</span><span class="tag">實時視覺回饋</span></div></section>
+<aside class="panel"><div class="label">YOUR TOTAL SAVINGS</div><div class="balance"><span>NT$</span><span id="total">0</span></div><div class="sub">每一枚硬幣，都讓目標更近一點。</div>
+<div class="stats"><div class="stat"><small>累計硬幣枚數</small><b id="count">0 枚</b></div><div class="stat"><small>今日投入</small><b id="today">NT$ 0</b></div></div>
+<div class="joy"><div class="joy-head"><span>YOUR SAVING JOURNEY</span><b class="rank" id="rank">儲蓄新手</b></div><div class="joy-message" id="joyMessage">投入第一枚硬幣，開始你的累積旅程。</div><div class="joy-bottom"><span id="milestone">下一個里程碑：NT$100</span><span id="remaining">還差 NT$100</span></div></div>
+<div class="section">選擇硬幣，享受投入的瞬間</div><div class="coins"><button class="coin-btn" data-value="1"><div class="coin-face">1</div><b>1 元</b><small>投入一枚</small></button><button class="coin-btn" data-value="5"><div class="coin-face">5</div><b>5 元</b><small>投入一枚</small></button><button class="coin-btn" data-value="10"><div class="coin-face">10</div><b>10 元</b><small>投入一枚</small></button><button class="coin-btn" data-value="50"><div class="coin-face">50</div><b>50 元</b><small>投入一枚</small></button></div>
+<div class="quantity"><input id="quantity" type="number" min="1" max="999" value="1" aria-label="投入枚數"><button class="primary" id="batch">連續投入 10 元</button></div>
+<div class="divider"></div><div class="progress-head"><span>存款目標進度</span><b id="progressText">0%</b></div><div class="bar"><i id="progress"></i></div><div class="target"><input id="goal" type="number" min="1" placeholder="設定目標，例如 10000"><button id="setGoal">設定目標</button></div>
+<div class="divider"></div><div class="history-head"><div class="section">最近投入紀錄</div><button class="export" id="export">匯出 CSV</button></div><div class="history-list" id="history"></div></aside></main>
+<div class="footer">COIN JOY ONE · 一個存錢筒，一個目標，一次一次累積。<br>互動展示版：投入、動畫及紀錄為網頁模擬，尚未連接實體硬體；資料保存在目前瀏覽器。</div></div><div class="toast" id="toast"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW'),KEY='coinJoyOne_v1';
+let data;try{data=JSON.parse(localStorage.getItem(KEY)||'{"entries":[],"goal":10000}')}catch(e){data={entries:[],goal:10000}}
+function total(){return data.entries.reduce((s,x)=>s+x.value*x.qty,0)}
+function render(){
+const sum=total(),count=data.entries.reduce((s,x)=>s+x.qty,0),day=new Date().toLocaleDateString('sv-SE'),today=data.entries.filter(x=>x.date.slice(0,10)===day).reduce((s,x)=>s+x.value*x.qty,0);
+$('total').textContent=fmt(sum);$('miniTotal').textContent='NT$ '+fmt(sum);$('count').textContent=fmt(count)+' 枚';$('today').textContent='NT$ '+fmt(today);$('goal').value=data.goal||'';
+const pct=data.goal>0?Math.min(100,sum/data.goal*100):0;$('progress').style.width=pct+'%';$('progressText').textContent=pct.toFixed(1)+'%';
+const levels=[[0,'儲蓄新手',100],[100,'小小富翁',500],[500,'金幣收藏家',1000],[1000,'存錢達人',5000],[5000,'儲蓄高手',10000],[10000,'儲蓄大師',25000],[25000,'財富收藏家',50000],[50000,'存錢傳奇',100000]];let lv=levels[0];levels.forEach(x=>{if(sum>=x[0])lv=x});const next=levels.find(x=>x[0]>sum);$('rank').textContent=lv[1];$('joyMessage').textContent=sum?'你已經存下 NT$ '+fmt(sum)+'，繼續累積，讓成果看得見。':'投入第一枚硬幣，開始你的累積旅程。';$('milestone').textContent=next?'下一個里程碑：NT$'+fmt(next[0]):'已達最高展示里程碑';$('remaining').textContent=next?'還差 NT$'+fmt(next[0]-sum):'繼續創造紀錄';
+$('history').innerHTML=data.entries.length?data.entries.slice().reverse().slice(0,10).map(x=>'<div class="entry"><div>'+x.value+' 元 × '+x.qty+' 枚<small>'+new Date(x.date).toLocaleString('zh-TW')+'</small></div><b>+ '+fmt(x.value*x.qty)+'</b></div>').join(''):'<div class="empty">第一枚硬幣，等你投入。</div>';
+const pile=$('coinPile');const visible=Math.min(count,75);pile.innerHTML='';for(let i=0;i<visible;i++){const coin=document.createElement('i');coin.className='mini-coin'+(i%3===1?' silver':'');coin.style.setProperty('--r',((i%5)-2)*3+'deg');pile.appendChild(coin)}pile.style.setProperty('--pile',Math.min(230,Math.max(12,visible*3.1))+'px');
+localStorage.setItem(KEY,JSON.stringify(data));
 }
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b252e);
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(4.6,2.65,7.4);camera.lookAt(0,1.45,0);
-const renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-scene.add(new THREE.HemisphereLight(0xdcecff,0x463321,2.0));
-const key=new THREE.DirectionalLight(0xffe0ad,3.2);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const rim=new THREE.PointLight(0xd7a94f,28,10);rim.position.set(-4,3,1);scene.add(rim); const joyLight=new THREE.PointLight(0xe8bd68,0,5);joyLight.position.set(0,1.35,1.05);pig.add(joyLight);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:0x202c35,roughness:.88}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x121a21,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
-
-// COIN JOY ONE — sculptural transparent savings vessel
-const pig=new THREE.Group();scene.add(pig);
-const shellMat=new THREE.MeshPhysicalMaterial({color:0x9eb8b7,metalness:.12,roughness:.12,transmission:.82,thickness:.22,ior:1.46,transparent:true,opacity:.32,clearcoat:1,clearcoatRoughness:.04});
-const brass=new THREE.MeshStandardMaterial({color:0xc6a36a,metalness:.82,roughness:.2});
-const darkMetal=new THREE.MeshStandardMaterial({color:0x202a30,metalness:.72,roughness:.24});
-const inner=new THREE.MeshStandardMaterial({color:0x26343a,metalness:.25,roughness:.34});
-function part(geo,mat,pos,scale){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;pig.add(m);return m}
-const radius=1.12,height=2.45;
-part(new THREE.CylinderGeometry(1.22,1.22,.2,96),brass,[0,.18,0]);
-part(new THREE.CylinderGeometry(1.15,1.15,.1,96),darkMetal,[0,.32,0]);
-part(new THREE.CylinderGeometry(1.18,1.18,.13,96),brass,[0,2.73,0]);
-part(new THREE.CylinderGeometry(1.12,1.12,.08,96),darkMetal,[0,2.82,0]);
-const chamber=part(new THREE.CylinderGeometry(radius,radius,height,96,1,true),shellMat,[0,1.52,0]);
-part(new THREE.CylinderGeometry(1.08,1.08,.045,96),inner,[0,.43,0]);
-part(new THREE.CylinderGeometry(1.1,1.1,.045,96),shellMat,[0,2.79,0]);
-for(const y of [.43,2.64]){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.125,.025,12,96),brass);ring.rotation.x=Math.PI/2;ring.position.y=y;pig.add(ring)}
-part(new THREE.BoxGeometry(.58,.025,.11),darkMetal,[0,2.87,0]);
-part(new THREE.BoxGeometry(.46,.008,.025),new THREE.MeshStandardMaterial({color:0x090d10,metalness:.1,roughness:.8}),[0,2.887,0]);
-part(new THREE.BoxGeometry(.92,.46,.075),brass,[0,.72,1.105]);
-part(new THREE.BoxGeometry(.84,.38,.035),darkMetal,[0,.72,1.15]);
-const screenCanvas=document.createElement('canvas');screenCanvas.width=512;screenCanvas.height=220;
-const sx=screenCanvas.getContext('2d');sx.fillStyle='#101b20';sx.fillRect(0,0,512,220);sx.fillStyle='#d9bd82';sx.font='24px Arial';sx.fillText('COIN JOY',28,48);sx.fillStyle='#f4e5c4';sx.font='bold 64px Arial';sx.fillText('READY',28,132);sx.fillStyle='#8da5a2';sx.font='20px Arial';sx.fillText('YOUR SAVINGS START HERE',28,178);
-const screenTex=new THREE.CanvasTexture(screenCanvas);
-part(new THREE.PlaneGeometry(.78,.32),new THREE.MeshBasicMaterial({map:screenTex}),[0,.72,1.174]);
-const joyLight=new THREE.PointLight(0xe8bd68,0,5);joyLight.position.set(0,1.15,1.0);pig.add(joyLight);
-const coinMaterials=[new THREE.MeshStandardMaterial({color:0xb8a16d,metalness:.82,roughness:.27}),new THREE.MeshStandardMaterial({color:0xbfc5c9,metalness:.88,roughness:.22}),new THREE.MeshStandardMaterial({color:0xc9a15b,metalness:.84,roughness:.24}),new THREE.MeshStandardMaterial({color:0xc4c9cd,metalness:.9,roughness:.2})];
-const coinGeometry=new THREE.CylinderGeometry(.24,.24,.045,48,1);
-function makeCoin(value){const i=[1,5,10,50].indexOf(value),g=new THREE.Group();const disc=new THREE.Mesh(coinGeometry,coinMaterials[i]);disc.rotation.x=Math.PI/2;disc.castShadow=true;g.add(disc);const edge=new THREE.Mesh(new THREE.TorusGeometry(.222,.012,8,48),coinMaterials[i]);edge.rotation.x=Math.PI/2;g.add(edge);return g}
-const settled=[];
-function positionCoin(mesh,index){const layer=Math.floor(index/10),slotIndex=index%10,angle=slotIndex*2.399,rad=.18+(.48*(slotIndex%4)/3);return new THREE.Vector3(Math.cos(angle)*rad,-1.02+layer*.09,Math.sin(angle)*rad)}
-function addSettledCoin(value,index){const c=makeCoin(value);const p=positionCoin(c,index);c.position.set(p.x,p.y,p.z);c.rotation.set(Math.random()*.35,Math.random()*Math.PI,Math.random()*.35);bellyCoins.add(c);settled.push(c);return c}
-const initialCount=Math.min(data.entries.reduce((s,x)=>s+x.qty,0),75);for(let i=0;i<initialCount;i++){const all=data.entries.flatMap(x=>Array(Math.min(x.qty,75)).fill(x.value));addSettledCoin(all[i]||10,i)}
-let active=[],coinCount=data.entries.reduce((s,x)=>s+x.qty,0),lastTime=0;
-function dropCoin(value){const c=makeCoin(value);c.position.set(-.05,2.72,0);c.rotation.set(Math.PI/2,Math.random()*2,0);scene.add(c);active.push({mesh:c,value,age:0,from:new THREE.Vector3(-.05,2.72,0),to:positionCoin(c,coinCount+active.length)});pig.position.y=.055;pig.rotation.z=.025;joyLight.intensity=10;setTimeout(()=>joyLight.intensity=0,420)}
-let audioCtx;function coinSound(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;[0,1].forEach(n=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(n?1760:1320,now+n*.055);o.frequency.exponentialRampToValueAtTime(n?880:660,now+n*.055+.22);g.gain.setValueAtTime(.0001,now+n*.055);g.gain.exponentialRampToValueAtTime(.12,now+n*.055+.012);g.gain.exponentialRampToValueAtTime(.0001,now+n*.055+.3);o.connect(g);g.connect(audioCtx.destination);o.start(now+n*.055);o.stop(now+n*.055+.31);});}catch(e){}}function deposit(value,qty=1){qty=Math.max(1,Math.min(999,Math.floor(qty)||1));const before=data.entries.reduce((s,x)=>s+x.value*x.qty,0);data.entries.push({value,qty,date:new Date().toISOString()});save();const show=Math.min(qty,12);for(let i=0;i<show;i++)setTimeout(()=>dropCoin(value),i*115);coinCount+=qty;coinSound();if(navigator.vibrate)navigator.vibrate([18,25,28]);$('total').classList.remove('bump');void $('total').offsetWidth;$('total').classList.add('bump');const card=document.querySelector('.joy-card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');const after=before+value*qty;const marks=[100,500,1000,5000,10000,25000,50000,100000];const hit=marks.find(m=>before<m&&after>=m);toast(hit?'達成里程碑！NT$ '+fmt(hit):'叮！+ NT$ '+fmt(value*qty)+' · 存款持續增加');}
+let audio;function sound(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();[0,1].forEach((v)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+v*.06;o.type='sine';o.frequency.setValueAtTime(v?1760:1320,t);o.frequency.exponentialRampToValueAtTime(v?880:660,t+.23);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.31)})}catch(e){}}
+let timer;function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function deposit(value,qty){qty=Math.max(1,Math.min(999,Math.floor(qty)||1));const before=total();data.entries.push({value:value,qty:qty,date:new Date().toISOString()});render();sound();if(navigator.vibrate)navigator.vibrate([18,25,28]);$('total').classList.remove('bump');void $('total').offsetWidth;$('total').classList.add('bump');$('coinDrop').classList.remove('play');void $('coinDrop').offsetWidth;$('coinDrop').classList.add('play');$('lightRing').style.opacity='1';setTimeout(()=>$('lightRing').style.opacity='.3',600);const after=total(),marks=[100,500,1000,5000,10000,25000,50000,100000],hit=marks.find(x=>before<x&&after>=x);toast(hit?'達成里程碑！NT$ '+fmt(hit):'叮！+ NT$ '+fmt(value*qty)+'，存款增加了');}
 document.querySelectorAll('.coin-btn').forEach(b=>b.addEventListener('click',()=>deposit(+b.dataset.value,1)));
-$('batch').addEventListener('click',()=>{const q=Math.max(1,Math.min(999,Math.floor(+$('quantity').value)||1));deposit(10,q);$('quantity').value=1});
-$('setGoal').addEventListener('click',()=>{const v=Math.floor(+$('goal').value);if(v<=0)return toast('請輸入有效目標');data.goal=v;save();toast('存款目標已更新')});
-$('export').addEventListener('click',()=>{const rows=[['日期','面額','枚數','小計'],...data.entries.map(x=>[x.date,x.value,x.qty,x.value*x.qty])];const csv='\ufeff'+rows.map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='台幣存錢紀錄.csv';a.click();URL.revokeObjectURL(a.href)});
-let toastTimer;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
-let dragging=false,px=0,rot=0,rotY=0;
-$('scene').addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;$('scene').setPointerCapture(e.pointerId)});
-$('scene').addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-px;px=e.clientX;rotY+=dx*.008;});
-$('scene').addEventListener('pointerup',()=>dragging=false);$('scene').addEventListener('pointercancel',()=>dragging=false);
-function resize(){const w=$('scene').clientWidth,h=$('scene').clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe($('scene'));resize();
-function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-lastTime)/1000||.016);lastTime=t;
- pig.rotation.y+=(rotY-pig.rotation.y)*.08;pig.position.y*=.88;pig.rotation.z*=.86;joyLight.intensity*=.9;
- for(let i=active.length-1;i>=0;i--){const a=active[i];a.age+=dt;const p=Math.min(1,a.age/.82),ease=1-Math.pow(1-p,3);a.mesh.position.lerpVectors(a.from,a.to,ease);a.mesh.position.y+=Math.sin(p*Math.PI)*.24;a.mesh.rotation.x+=dt*8;a.mesh.rotation.z+=dt*5;if(p>=1){scene.remove(a.mesh);const c=makeCoin(a.value);c.position.copy(a.to);c.rotation.set(Math.PI/2,Math.random()*Math.PI,0);bellyCoins.add(c);settled.push(c);active.splice(i,1);}}
- renderer.render(scene,camera)}
-requestAnimationFrame(animate);renderPanel();
-</script>
-</body>
-</html>+fmt(next[0]):'已達最高展示里程碑';$('remaining').textContent=next?'還差 NT
- const pct=data.goal>0?Math.min(100,total/data.goal*100):0;$('progress').style.width=pct+'%';$('progressText').textContent=pct.toFixed(1)+'%';
- $('goal').value=data.goal||'';
- const recent=[...data.entries].reverse().slice(0,12);
- $('history').innerHTML=recent.length?recent.map(x=>'<div class="entry"><div class="entry-left"><div class="mini">'+x.value+'</div><div>'+x.qty+' 枚 · NT$ '+fmt(x.value*x.qty)+'<small>'+new Date(x.date).toLocaleString('zh-TW')+'</small></div></div><b>+ '+fmt(x.value*x.qty)+'</b></div>').join(''):'<div class="empty">還沒有投入紀錄，先放入第一枚硬幣。</div>';
-}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b252e);
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(5.1,3.0,7.7);camera.lookAt(0,1.25,0);
-const renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-scene.add(new THREE.HemisphereLight(0xdcecff,0x463321,2.0));
-const key=new THREE.DirectionalLight(0xffe0ad,3.2);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const rim=new THREE.PointLight(0xd7a94f,28,10);rim.position.set(-4,3,1);scene.add(rim); const joyLight=new THREE.PointLight(0xe8bd68,0,5);joyLight.position.set(0,1.35,1.05);pig.add(joyLight);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:0x202c35,roughness:.88}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x121a21,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
-const pig=new THREE.Group();scene.add(pig);
-const glass=new THREE.MeshPhysicalMaterial({color:0x687b80,metalness:.16,roughness:.16,transmission:.58,thickness:.65,ior:1.46,transparent:true,opacity:.56,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.4});
-const ceramic=new THREE.MeshStandardMaterial({color:0x9a8060,roughness:.23,metalness:.16});
-const bellyCoins=new THREE.Group();pig.add(bellyCoins);
-const settled=[];
-function positionCoin(mesh,index){const layer=Math.floor(index/9),slotIndex=index%9,angle=slotIndex*2.399,rad=.12+(.38*(slotIndex%3)/2);return new THREE.Vector3(Math.cos(angle)*rad,-.42+layer*.105,Math.sin(angle)*rad)}
-function addSettledCoin(value,index){const c=makeCoin(value);const p=positionCoin(c,index);c.position.set(p.x,p.y,p.z);c.rotation.set(Math.random()*.35,Math.random()*Math.PI,Math.random()*.35);bellyCoins.add(c);settled.push(c);return c}
-const initialCount=Math.min(data.entries.reduce((s,x)=>s+x.qty,0),75);for(let i=0;i<initialCount;i++){const all=data.entries.flatMap(x=>Array(Math.min(x.qty,75)).fill(x.value));addSettledCoin(all[i]||10,i)}
-let active=[],coinCount=data.entries.reduce((s,x)=>s+x.qty,0),lastTime=0;
-function dropCoin(value){const c=makeCoin(value);c.position.set(-.05,2.72,0);c.rotation.set(Math.PI/2,Math.random()*2,0);scene.add(c);active.push({mesh:c,value,age:0,from:new THREE.Vector3(-.05,2.72,0),to:positionCoin(c,coinCount+active.length)});pig.position.y=.025;pig.rotation.z=.012}
-function deposit(value,qty=1){qty=Math.max(1,Math.min(999,Math.floor(qty)||1));data.entries.push({value,qty,date:new Date().toISOString()});save();const show=Math.min(qty,12);for(let i=0;i<show;i++)setTimeout(()=>dropCoin(value),i*115);coinCount+=qty;toast('已投入 NT$ '+fmt(value*qty)+(qty>1?' · '+qty+' 枚':''));}
-document.querySelectorAll('.coin-btn').forEach(b=>b.addEventListener('click',()=>deposit(+b.dataset.value,1)));
-$('batch').addEventListener('click',()=>{const q=Math.max(1,Math.min(999,Math.floor(+$('quantity').value)||1));deposit(10,q);$('quantity').value=1});
-$('setGoal').addEventListener('click',()=>{const v=Math.floor(+$('goal').value);if(v<=0)return toast('請輸入有效目標');data.goal=v;save();toast('存款目標已更新')});
-$('export').addEventListener('click',()=>{const rows=[['日期','面額','枚數','小計'],...data.entries.map(x=>[x.date,x.value,x.qty,x.value*x.qty])];const csv='\ufeff'+rows.map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='台幣存錢紀錄.csv';a.click();URL.revokeObjectURL(a.href)});
-let toastTimer;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
-let dragging=false,px=0,rot=0,rotY=0;
-$('scene').addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;$('scene').setPointerCapture(e.pointerId)});
-$('scene').addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-px;px=e.clientX;rotY+=dx*.008;});
-$('scene').addEventListener('pointerup',()=>dragging=false);$('scene').addEventListener('pointercancel',()=>dragging=false);
-function resize(){const w=$('scene').clientWidth,h=$('scene').clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe($('scene'));resize();
-function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-lastTime)/1000||.016);lastTime=t;
- pig.rotation.y+=(rotY-pig.rotation.y)*.08;pig.position.y*=.88;pig.rotation.z*=.86;
- for(let i=active.length-1;i>=0;i--){const a=active[i];a.age+=dt;const p=Math.min(1,a.age/.82),ease=1-Math.pow(1-p,3);a.mesh.position.lerpVectors(a.from,a.to,ease);a.mesh.position.y+=Math.sin(p*Math.PI)*.24;a.mesh.rotation.x+=dt*8;a.mesh.rotation.z+=dt*5;if(p>=1){scene.remove(a.mesh);const c=makeCoin(a.value);c.position.copy(a.to);c.rotation.set(Math.PI/2,Math.random()*Math.PI,0);bellyCoins.add(c);settled.push(c);active.splice(i,1);}}
- renderer.render(scene,camera)}
-requestAnimationFrame(animate);renderPanel();
-</script>
-</body>
-</html>+fmt(next[0]-total):'持續累積！';
- const pct=data.goal>0?Math.min(100,total/data.goal*100):0;$('progress').style.width=pct+'%';$('progressText').textContent=pct.toFixed(1)+'%';
- $('goal').value=data.goal||'';
- const recent=[...data.entries].reverse().slice(0,12);
- $('history').innerHTML=recent.length?recent.map(x=>'<div class="entry"><div class="entry-left"><div class="mini">'+x.value+'</div><div>'+x.qty+' 枚 · NT$ '+fmt(x.value*x.qty)+'<small>'+new Date(x.date).toLocaleString('zh-TW')+'</small></div></div><b>+ '+fmt(x.value*x.qty)+'</b></div>').join(''):'<div class="empty">還沒有投入紀錄，先放入第一枚硬幣。</div>';
-}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b252e);
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(5.1,3.0,7.7);camera.lookAt(0,1.25,0);
-const renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-scene.add(new THREE.HemisphereLight(0xdcecff,0x463321,2.0));
-const key=new THREE.DirectionalLight(0xffe0ad,3.2);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const rim=new THREE.PointLight(0xd7a94f,28,10);rim.position.set(-4,3,1);scene.add(rim); const joyLight=new THREE.PointLight(0xe8bd68,0,5);joyLight.position.set(0,1.35,1.05);pig.add(joyLight);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:0x202c35,roughness:.88}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x121a21,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
-const pig=new THREE.Group();scene.add(pig);
-const glass=new THREE.MeshPhysicalMaterial({color:0x687b80,metalness:.16,roughness:.16,transmission:.58,thickness:.65,ior:1.46,transparent:true,opacity:.56,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.4});
-const ceramic=new THREE.MeshStandardMaterial({color:0x9a8060,roughness:.23,metalness:.16});
-function ellipsoid(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-const body=ellipsoid(pig,glass,[0,1.42,0],[1.55,1.08,.95]);
-ellipsoid(pig,ceramic,[1.43,1.34,0],[.38,.31,.42]);
-ellipsoid(pig,ceramic,[1.70,1.39,0],[.13,.12,.28]);
-for(const z of [-.19,.19]){const nostril=ellipsoid(pig,new THREE.MeshStandardMaterial({color:0x70494b,roughness:.7}),[1.81,1.43,z],[.035,.045,.045]);}
-for(const x of [-.87,.87]){const ear=ellipsoid(pig,ceramic,[x,2.25,0],[.27,.42,.14]);ear.rotation.z=x<0?-.36:.36;ellipsoid(pig,new THREE.MeshStandardMaterial({color:0xa85f68,roughness:.55}),[x,2.26,.105],[.13,.24,.025]);}
-for(const x of [-.86,.86])for(const z of [-.55,.55])ellipsoid(pig,ceramic,[x,.52,z],[.24,.46,.23]);
-const eyeMat=new THREE.MeshStandardMaterial({color:0x30272a,roughness:.18});
-ellipsoid(pig,eyeMat,[.95,1.75,.77],[.07,.08,.035]);ellipsoid(pig,eyeMat,[.95,1.75,-.77],[.07,.08,.035]);
-const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.48,1.55,0),new THREE.Vector3(-1.85,1.78,0),new THREE.Vector3(-2.02,1.53,0),new THREE.Vector3(-1.84,1.38,0),new THREE.Vector3(-1.72,1.5,0)]);
-const tail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,40,.055,10,false),ceramic);pig.add(tail);
-const slot=new THREE.Mesh(new THREE.BoxGeometry(.62,.035,.13),new THREE.MeshStandardMaterial({color:0x292326,roughness:.4,metalness:.45}));slot.position.set(-.05,2.47,0);slot.rotation.z=-.03;pig.add(slot);
-const bellyCoins=new THREE.Group();pig.add(bellyCoins);
-const coinMaterials=[
- new THREE.MeshStandardMaterial({color:0xb8a16d,metalness:.82,roughness:.27}),
- new THREE.MeshStandardMaterial({color:0xbfc5c9,metalness:.88,roughness:.22}),
- new THREE.MeshStandardMaterial({color:0xc9a15b,metalness:.84,roughness:.24}),
- new THREE.MeshStandardMaterial({color:0xc4c9cd,metalness:.9,roughness:.2})
-];
-const coinGeometry=new THREE.CylinderGeometry(.24,.24,.045,48,1);
-function makeCoin(value){const i=[1,5,10,50].indexOf(value),g=new THREE.Group();const disc=new THREE.Mesh(coinGeometry,coinMaterials[i]);disc.rotation.x=Math.PI/2;disc.castShadow=true;g.add(disc);const edge=new THREE.Mesh(new THREE.TorusGeometry(.222,.012,8,48),coinMaterials[i]);edge.rotation.x=Math.PI/2;g.add(edge);return g}
-const settled=[];
-function positionCoin(mesh,index){const layer=Math.floor(index/9),slotIndex=index%9,angle=slotIndex*2.399,rad=.12+(.38*(slotIndex%3)/2);return new THREE.Vector3(Math.cos(angle)*rad,-.42+layer*.105,Math.sin(angle)*rad)}
-function addSettledCoin(value,index){const c=makeCoin(value);const p=positionCoin(c,index);c.position.set(p.x,p.y,p.z);c.rotation.set(Math.random()*.35,Math.random()*Math.PI,Math.random()*.35);bellyCoins.add(c);settled.push(c);return c}
-const initialCount=Math.min(data.entries.reduce((s,x)=>s+x.qty,0),75);for(let i=0;i<initialCount;i++){const all=data.entries.flatMap(x=>Array(Math.min(x.qty,75)).fill(x.value));addSettledCoin(all[i]||10,i)}
-let active=[],coinCount=data.entries.reduce((s,x)=>s+x.qty,0),lastTime=0;
-function dropCoin(value){const c=makeCoin(value);c.position.set(-.05,2.72,0);c.rotation.set(Math.PI/2,Math.random()*2,0);scene.add(c);active.push({mesh:c,value,age:0,from:new THREE.Vector3(-.05,2.72,0),to:positionCoin(c,coinCount+active.length)});pig.position.y=.025;pig.rotation.z=.012}
-function deposit(value,qty=1){qty=Math.max(1,Math.min(999,Math.floor(qty)||1));data.entries.push({value,qty,date:new Date().toISOString()});save();const show=Math.min(qty,12);for(let i=0;i<show;i++)setTimeout(()=>dropCoin(value),i*115);coinCount+=qty;toast('已投入 NT$ '+fmt(value*qty)+(qty>1?' · '+qty+' 枚':''));}
-document.querySelectorAll('.coin-btn').forEach(b=>b.addEventListener('click',()=>deposit(+b.dataset.value,1)));
-$('batch').addEventListener('click',()=>{const q=Math.max(1,Math.min(999,Math.floor(+$('quantity').value)||1));deposit(10,q);$('quantity').value=1});
-$('setGoal').addEventListener('click',()=>{const v=Math.floor(+$('goal').value);if(v<=0)return toast('請輸入有效目標');data.goal=v;save();toast('存款目標已更新')});
-$('export').addEventListener('click',()=>{const rows=[['日期','面額','枚數','小計'],...data.entries.map(x=>[x.date,x.value,x.qty,x.value*x.qty])];const csv='\ufeff'+rows.map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='台幣存錢紀錄.csv';a.click();URL.revokeObjectURL(a.href)});
-let toastTimer;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
-let dragging=false,px=0,rot=0,rotY=0;
-$('scene').addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;$('scene').setPointerCapture(e.pointerId)});
-$('scene').addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-px;px=e.clientX;rotY+=dx*.008;});
-$('scene').addEventListener('pointerup',()=>dragging=false);$('scene').addEventListener('pointercancel',()=>dragging=false);
-function resize(){const w=$('scene').clientWidth,h=$('scene').clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe($('scene'));resize();
-function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-lastTime)/1000||.016);lastTime=t;
- pig.rotation.y+=(rotY-pig.rotation.y)*.08;pig.position.y*=.88;pig.rotation.z*=.86;
- for(let i=active.length-1;i>=0;i--){const a=active[i];a.age+=dt;const p=Math.min(1,a.age/.82),ease=1-Math.pow(1-p,3);a.mesh.position.lerpVectors(a.from,a.to,ease);a.mesh.position.y+=Math.sin(p*Math.PI)*.24;a.mesh.rotation.x+=dt*8;a.mesh.rotation.z+=dt*5;if(p>=1){scene.remove(a.mesh);const c=makeCoin(a.value);c.position.copy(a.to);c.rotation.set(Math.PI/2,Math.random()*Math.PI,0);bellyCoins.add(c);settled.push(c);active.splice(i,1);}}
- renderer.render(scene,camera)}
-requestAnimationFrame(animate);renderPanel();
-</script>
-</body>
-</html>
+$('batch').addEventListener('click',()=>{deposit(10,$('quantity').value);$('quantity').value=1});
+$('setGoal').addEventListener('click',()=>{const v=Math.floor(+$('goal').value);if(v<=0)return toast('請輸入有效目標');data.goal=v;render();toast('存款目標已更新')});
+$('export').addEventListener('click',()=>{const rows=[['日期','面額','枚數','小計']].concat(data.entries.map(x=>[x.date,x.value,x.qty,x.value*x.qty]));const csv='\ufeff'+rows.map(r=>r.join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='COIN-JOY-存錢紀錄.csv';a.click();URL.revokeObjectURL(a.href)});
+render();
+})();
+</script></body></html>
